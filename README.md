@@ -1,21 +1,18 @@
-# GTM Reporting Assistant
+# Automatiq HubSpot MCP
 
-Contacts-first, read-only GTM reporting as a remote MCP server backed by HubSpot.
+Read-only HubSpot contact reporting exposed as a hosted MCP server for Claude Desktop, Claude.ai remote integrations, and other MCP clients that support Streamable HTTP.
 
 ## What this repo includes
 
 - A Railway-friendly TypeScript service
-- A remote MCP server surface with four v1 tools
+- A real MCP Streamable HTTP endpoint at `POST /mcp`
+- Four v1 tools:
+  - `search_contacts`
+  - `get_contact_metric`
+  - `describe_contact_schema`
+  - `refresh_property_catalog`
 - A semantic registry for business fields, aliases, and metrics
 - A read-only HubSpot service wrapper with pagination, retries, and metadata caching
-- Guardrails for bounded scans, safe properties, and recent-window reporting
-
-## V1 tools
-
-- `search_contacts`
-- `get_contact_metric`
-- `describe_contact_schema`
-- `refresh_property_catalog`
 
 ## Local development
 
@@ -25,7 +22,7 @@ Contacts-first, read-only GTM reporting as a remote MCP server backed by HubSpot
    npm install
    ```
 
-2. Copy env vars and fill in your HubSpot private app token:
+2. Copy the example env file and fill in the secrets:
 
    ```bash
    cp .env.example .env
@@ -37,21 +34,53 @@ Contacts-first, read-only GTM reporting as a remote MCP server backed by HubSpot
    npm run dev
    ```
 
-The service starts an HTTP server suitable for Railway and exposes:
+4. Validate the project:
+
+   ```bash
+   npm run check
+   npm run test
+   npm run build
+   ```
+
+## Railway deployment
+
+Set these environment variables in Railway:
+
+- `HUBSPOT_PRIVATE_APP_TOKEN`
+- `MCP_SHARED_SECRET`
+- `LOG_LEVEL` (optional)
+
+After deploy, your MCP endpoint will be:
+
+```text
+https://<your-railway-domain>/mcp
+```
+
+## Team install guidance
+
+Preferred auth:
+
+- `Authorization: Bearer <MCP_SHARED_SECRET>`
+
+Fallback auth:
+
+- `X-API-Key: <MCP_SHARED_SECRET>`
+- `https://<your-railway-domain>/mcp?apiKey=<MCP_SHARED_SECRET>`
+
+Header-based auth is preferred because it avoids putting the shared secret in the URL.
+
+## Service endpoints
 
 - `GET /health`
-- `GET /mcp`
-- `POST /mcp/search_contacts`
-- `POST /mcp/get_contact_metric`
-- `POST /mcp/describe_contact_schema`
-- `POST /mcp/refresh_property_catalog`
+- `POST /mcp`
+
+`GET /mcp` returns `405 Method Not Allowed` because this server is exposed as a stateless Streamable HTTP MCP endpoint.
 
 ## Design notes
 
-- The semantic layer lives in [`config/metrics.yaml`](/Users/maxwell-coyle/Documents/dev/automatiq-gtm-mcp/config/metrics.yaml), [`config/dimensions.yaml`](/Users/maxwell-coyle/Documents/dev/automatiq-gtm-mcp/config/dimensions.yaml), and [`config/aliases.yaml`](/Users/maxwell-coyle/Documents/dev/automatiq-gtm-mcp/config/aliases.yaml)
-- HubSpot-specific API logic is isolated under [`src/services/hubspot`](/Users/maxwell-coyle/Documents/dev/automatiq-gtm-mcp/src/services/hubspot)
-- MCP tool definitions live under [`src/mcp/tools`](/Users/maxwell-coyle/Documents/dev/automatiq-gtm-mcp/src/mcp/tools)
-- The HTTP adapter in [`src/mcp/router.ts`](/Users/maxwell-coyle/Documents/dev/automatiq-gtm-mcp/src/mcp/router.ts) is intentionally thin so you can swap in a stricter MCP transport later without rewriting the business logic
+- The semantic layer lives in [config/metrics.yaml](/Users/mxwellhenderson/dev/automatiq-gtm-mcp/config/metrics.yaml), [config/dimensions.yaml](/Users/mxwellhenderson/dev/automatiq-gtm-mcp/config/dimensions.yaml), and [config/aliases.yaml](/Users/mxwellhenderson/dev/automatiq-gtm-mcp/config/aliases.yaml)
+- HubSpot API logic is isolated under [src/services/hubspot](/Users/mxwellhenderson/dev/automatiq-gtm-mcp/src/services/hubspot)
+- MCP execution and transport live under [src/mcp](/Users/mxwellhenderson/dev/automatiq-gtm-mcp/src/mcp)
 
 ## Current assumptions
 
@@ -59,11 +88,3 @@ The service starts an HTTP server suitable for Railway and exposes:
 - `createdate` is the default created date field
 - `datateam_estimated_gov` is the canonical GOV property
 - Grouped metrics are computed server-side after bounded contact retrieval
-
-## Suggested next steps
-
-- Add real owner lookup enrichment for friendlier grouped responses
-- Add persisted cache storage if traffic grows beyond in-memory caching
-- Add a Redshift-backed analytics service once HubSpot scan limits become restrictive
-# automatiq-gtm-mcp
-# automatiq-gtm-mcp

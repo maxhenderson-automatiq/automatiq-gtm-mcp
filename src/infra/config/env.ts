@@ -6,6 +6,7 @@ loadEnv();
 const envSchema = z.object({
   PORT: z.coerce.number().default(3000),
   LOG_LEVEL: z.string().default("info"),
+  MCP_SHARED_SECRET: z.string().min(1).optional(),
   HUBSPOT_PRIVATE_APP_TOKEN: z.string().min(1).optional(),
   HUBSPOT_BASE_URL: z.string().url().default("https://api.hubapi.com"),
   PROPERTY_CATALOG_TTL_MS: z.coerce.number().default(86_400_000),
