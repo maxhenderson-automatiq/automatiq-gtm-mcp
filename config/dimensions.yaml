@@ -1,0 +1,43 @@
+dimensions:
+  created_date:
+    object: contact
+    property: createdate
+    label: Created Date
+    type: date
+    filterable: true
+    groupable: false
+  owner:
+    object: contact
+    property: hubspot_owner_id
+    label: Contact Owner
+    type: string
+    filterable: true
+    groupable: true
+  source:
+    object: contact
+    property: hs_analytics_source
+    label: Source
+    type: string
+    filterable: true
+    groupable: true
+  campaign:
+    object: contact
+    property: datateam_lysted_utm_campaign
+    label: Campaign
+    type: string
+    filterable: true
+    groupable: true
+  email:
+    object: contact
+    property: email
+    label: Email
+    type: string
+    filterable: true
+    groupable: false
+  email_domain:
+    object: contact
+    property: email
+    label: Email Domain
+    type: derived
+    filterable: true
+    groupable: false

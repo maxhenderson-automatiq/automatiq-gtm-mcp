@@ -1,0 +1,16 @@
+aliases:
+  gross order value: gov
+  estimated gov: gov
+  gov: gov
+  contact count: contact_count
+  contacts: contact_count
+  created: created_date
+  create date: created_date
+  created date: created_date
+  owner: owner
+  source: source
+  lead source: source
+  campaign: campaign
+  utm campaign: campaign
+  email: email
+  email domain: email_domain

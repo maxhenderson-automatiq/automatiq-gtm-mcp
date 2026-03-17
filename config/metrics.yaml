@@ -1,0 +1,18 @@
+metrics:
+  gov:
+    object: contact
+    property: datateam_estimated_gov
+    label: Estimated GOV
+    format: currency
+    allowedAggregations:
+      - sum
+      - avg
+      - min
+      - max
+    defaultDateProperty: createdate
+  contact_count:
+    object: contact
+    label: Contact Count
+    format: integer
+    fixedAggregation: count
+    defaultDateProperty: createdate
