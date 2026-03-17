@@ -66,3 +66,4 @@ The service starts an HTTP server suitable for Railway and exposes:
 - Add persisted cache storage if traffic grows beyond in-memory caching
 - Add a Redshift-backed analytics service once HubSpot scan limits become restrictive
 # automatiq-gtm-mcp
+# automatiq-gtm-mcp
